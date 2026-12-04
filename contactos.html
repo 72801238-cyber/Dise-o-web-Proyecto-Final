@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FURY | Contacto</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+
+    <!-- Estilos del proyecto -->
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="py-4">
+        <div class="container">
+
+            <h1 class="h2">
+                Tienda de Hardware <strong><em>FURY</em></strong>
+            </h1>
+
+            <div class="header-title">
+                <img src="logo.webp"
+                     alt="Logo FURY"
+                     class="logo-titulo img-fluid">
+            </div>
+
+            <p class="mb-0">
+                CENTRO ENFOCADO EN LA VENTA DE ARTÍCULOS GAMER
+            </p>
+
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="navbar" data-bs-theme="dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                FURY
+            </a>
+
+            <a class="nav-link" href="index.html">
+                Volver a la tienda
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Formulario de contacto -->
+    <main class="container py-5 text-start">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="text-center mb-2">
+                            Contáctanos
+                        </h2>
+
+                        <p class="text-center text-secondary mb-4">
+                            Completa el siguiente formulario
+                            y déjanos tu consulta.
+                        </p>
+
+                        <form id="formulario-contacto">
+
+                            <!-- Nombre -->
+                            <div class="mb-3">
+
+                                <label for="nombre" class="form-label">
+                                    Nombre completo
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="nombre"
+                                       name="nombre"
+                                       placeholder="Escribe tu nombre"
+                                       required>
+
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="mb-3">
+
+                                <label for="correo" class="form-label">
+                                    Correo electrónico
+                                </label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="correo"
+                                       name="correo"
+                                       placeholder="ejemplo@gmail.com"
+                                       required>
+
+                            </div>
+
+                            <!-- Asunto -->
+                            <div class="mb-3">
+
+                                <label for="asunto" class="form-label">
+                                    Asunto
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="asunto"
+                                       name="asunto"
+                                       placeholder="Motivo de tu consulta"
+                                       required>
+
+                            </div>
+
+                            <!-- Mensaje -->
+                            <div class="mb-3">
+
+                                <label for="mensaje" class="form-label">
+                                    Mensaje
+                                </label>
+
+                                <textarea class="form-control"
+                                          id="mensaje"
+                                          name="mensaje"
+                                          rows="5"
+                                          placeholder="Escribe tu mensaje aquí..."
+                                          required></textarea>
+
+                            </div>
+
+                            <!-- Botón -->
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+                                Enviar formulario
+                            </button>
+
+                            <!-- Confirmación -->
+                            <div id="aviso"
+                                 class="alert alert-success mt-3 d-none"
+                                 role="status">
+
+                                Formulario completado.
+                                Esta es una demostración:
+                                los datos todavía no se envían por correo.
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p class="mb-0">
+            Mi Tienda Virtual De Ventas
+        </p>
+    </footer>
+
+    <!-- Funcionamiento del formulario -->
+    <script>
+
+        const formulario = document.getElementById("formulario-contacto");
+        const aviso = document.getElementById("aviso");
+
+        formulario.addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            aviso.classList.remove("d-none");
+
+            formulario.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
