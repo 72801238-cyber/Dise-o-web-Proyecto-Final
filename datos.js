@@ -109,6 +109,36 @@ const productosBase = [
         stock: 2,
         imagen: "https://m.media-amazon.com/images/I/81JFSH1og7L.jpg",
         descripcion: "Set edición especial de gabinete, teclado, mouse y auriculares con temática anime."
+    },
+
+    {
+        id: 9,
+        nombre: "Laptop Gamer LOQ con Tarjeta gráfica RTX 4080",
+        precio: 2600.00,
+        categoria: "Laptops",
+        stock: 9,
+        imagen: "Laptop.jpeg",
+        descripcion: "Equipo preparado para trabajos pesados y horas incontables de diversión en videojuegos."
+    },
+    
+    {
+        id: 10,
+        nombre: "Mando de Play Station 5",
+        precio: 99.00,
+        categoria: "Mandos",
+        stock: 45,
+        imagen: "Mando.jpeg",
+        descripcion: "Mando para la consola de videojuegos PS5."
+    },
+
+    {
+        id: 11,
+        nombre: "Tableta ",
+        precio: 930.00,
+        categoria: "Tablets",
+        stock: 9,
+        imagen: "Tableta.jpeg",
+        descripcion: "Tableta con pantalla 4k digital ideal para trabajos de diseño gráfico."
     }
 ];
 
