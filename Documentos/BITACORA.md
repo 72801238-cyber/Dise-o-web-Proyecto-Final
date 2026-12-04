@@ -69,28 +69,47 @@ Se encontraron algunos detalles relacionados con la distribución de los element
 Después de realizar las pruebas finales comprobamos que la página funcionaba correctamente para esta etapa del proyecto. También verificamos que los archivos estuvieran actualizados en el repositorio y que el sitio pudiera visualizarse mediante GitHub Pages.
 
 ---
+## 3/12/2026
 
+**Participantes:** 3 Integrantes.Bryan Joel coaquira Mamani
+                                 Gonzalo Espezua Rubin de Celis
+                                  Jose Carlos Alvarez Torres
+
+### Actividades realizadas
+
+- Se revisaron los últimos cambios realizados en la página.
+- Se hicieron pruebas generales de la versión correspondiente al 100 % del proyecto.
+- Se corrigieron pequeños errores encontrados durante las pruebas.
+- Se actualizaron los archivos del proyecto en GitHub.
+- Se realizó el despliegue del sitio utilizando GitHub Pages.
+- Se creó la versión **v1.0** del proyecto.
+
+### Dificultades y observaciones
+
+Tuvimos que revisar la retroalimentacion del docente y evaluar las partes que debiamos corregir para poder culminar el proyecto al 100%.
+
+---
 # Estado actual del proyecto
 
-Actualmente el proyecto se encuentra aproximadamente en un **30 % de desarrollo**.
+Actualmente el proyecto se encuentra aproximadamente en un **100 % de desarrollo**.
 
 Hasta esta versión se ha avanzado principalmente en:
 
 - Estructura HTML de la tienda.
 - Diseño y estilos con CSS.
 - Organización de los productos y contenido.
-- Implementación inicial de JavaScript.
+- Implementación de JavaScript.
 - Pruebas de funcionamiento.
 - Diseño adaptable a distintos tamaños de pantalla.
 - Organización del proyecto mediante GitHub.
 - Publicación inicial utilizando GitHub Pages.
 
-El proyecto continuará siendo mejorado en las siguientes semanas, agregando nuevas funcionalidades y completando las partes necesarias para la versión final.
+El proyecto esta listo para la versión final.
 
 ---
 
 ## Versión actual
 
-**Versión:** v0.3  
-**Estado:** En desarrollo  
-**Avance aproximado:** 30 %
+**Versión:** v1.0 
+**Estado:** Completado
+**Avance aproximado:** 100 %
