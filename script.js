@@ -1,4 +1,3 @@
-
 let carrito = cargarCarritoGuardado();
 
 const contenedorCatalogo =
@@ -33,9 +32,10 @@ function restaurarStockDelCarrito() {
         return;
     }
     carrito.forEach((item) => {
+        const cant = item.cantidad || 1;
         const producto = catalogoProductos.find((p) => p.id === item.id);
-        if (producto && producto.tieneStockDisponible(1)) {
-            producto.reducirStock(1);
+        if (producto && producto.tieneStockDisponible(cant)) {
+            producto.reducirStock(cant);
         }
     });
 }
@@ -151,17 +151,30 @@ function agregarAlCarrito(idProducto, nombreFallback, precioFallback) {
     if (producto) {
         if (!producto.tieneStockDisponible(1)) return;
         producto.reducirStock(1);
-        carrito.push({
-            id: producto.id,
-            nombre: producto.nombre,
-            precio: Number(producto.precio)
-        });
+
+        const existente = carrito.find((item) => item.id === producto.id);
+        if (existente) {
+            existente.cantidad = (existente.cantidad || 1) + 1;
+        } else {
+            carrito.push({
+                id: producto.id,
+                nombre: producto.nombre,
+                precio: Number(producto.precio),
+                cantidad: 1
+            });
+        }
     } else if (nombreFallback && !Number.isNaN(Number(precioFallback))) {
-        carrito.push({
-            id: null,
-            nombre: nombreFallback,
-            precio: Number(precioFallback)
-        });
+        const existente = carrito.find((item) => item.nombre === nombreFallback);
+        if (existente) {
+            existente.cantidad = (existente.cantidad || 1) + 1;
+        } else {
+            carrito.push({
+                id: null,
+                nombre: nombreFallback,
+                precio: Number(precioFallback),
+                cantidad: 1
+            });
+        }
     }
 
     guardarCarrito();
@@ -172,10 +185,11 @@ function eliminarItemCarrito(indice) {
     if (indice < 0 || indice >= carrito.length) return;
 
     const itemEliminado = carrito[indice];
+    const cant = itemEliminado.cantidad || 1;
     if (typeof catalogoProductos !== "undefined" && itemEliminado.id !== null) {
         const prod = catalogoProductos.find((p) => p.id === itemEliminado.id);
         if (prod) {
-            prod.stock += 1;
+            prod.stock += cant;
         }
     }
 
@@ -189,17 +203,22 @@ function actualizarCarrito() {
     listaCarrito.innerHTML = "";
 
     let sumaTotal = 0;
+    let totalUnidades = 0;
 
     if (carrito.length === 0) {
         listaCarrito.innerHTML = '<li class="list-group-item">El carrito está vacío.</li>';
     } else {
         carrito.forEach((item, index) => {
-            sumaTotal = redondear(sumaTotal + Number(item.precio));
+            const cant = item.cantidad || 1;
+            const subtotalItem = redondear(Number(item.precio) * cant);
+            sumaTotal = redondear(sumaTotal + subtotalItem);
+            totalUnidades += cant;
+
             const li = document.createElement("li");
             li.className = "list-group-item d-flex justify-content-between align-items-center gap-2";
 
             const textoSpan = document.createElement("span");
-            textoSpan.textContent = `${item.nombre} — S/ ${Number(item.precio).toFixed(2)}`;
+            textoSpan.textContent = `${item.nombre} (x${cant}) — S/ ${subtotalItem.toFixed(2)}`;
 
             const btnEliminar = document.createElement("button");
             btnEliminar.type = "button";
@@ -220,7 +239,7 @@ function actualizarCarrito() {
     if (igvCarrito) igvCarrito.textContent = igv.toFixed(2);
     if (totalCarrito) totalCarrito.textContent = total.toFixed(2);
 
-    actualizarEstadoCarritoNav(carrito.length);
+    actualizarEstadoCarritoNav(totalUnidades);
 
     if (btnPagar) btnPagar.disabled = carrito.length === 0;
 
@@ -257,9 +276,10 @@ if (btnVaciar) {
     btnVaciar.addEventListener("click", () => {
         if (typeof catalogoProductos !== "undefined") {
             carrito.forEach((item) => {
+                const cant = item.cantidad || 1;
                 const prod = catalogoProductos.find((p) => p.id === item.id);
                 if (prod) {
-                    prod.stock += 1;
+                    prod.stock += cant;
                 }
             });
         }
@@ -288,9 +308,9 @@ if (btnPagar) {
     btnPagar.addEventListener("click", () => {
         if (carrito.length === 0) return;
 
-        const suma = carrito.reduce((acum, item) => redondear(acum + Number(item.precio)), 0);
+        const suma = carrito.reduce((acum, item) => redondear(acum + Number(item.precio) * (item.cantidad || 1)), 0);
         const { total } = calcularDesglose(suma);
-        const cantidad = carrito.length;
+        const cantidad = carrito.reduce((acum, item) => acum + (item.cantidad || 1), 0);
         const numeroPedido = "PED-" + Date.now().toString(36).toUpperCase();
         const productosComprados = [...carrito];
 
