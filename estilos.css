@@ -93,6 +93,11 @@ main {
     text-align: left;
 }
 
+.badge.bg-naranja {
+    background-color: #fd7e14 ;
+    color: #000 ;
+}
+
 .btn-eliminar-item {
     line-height: 1;
     padding: 0.15rem 0.45rem;
@@ -109,10 +114,13 @@ main {
 #btn-vaciar {
     --bs-btn-bg: var(--peligro);
     --bs-btn-border-color: var(--peligro);
+    --bs-btn-color: #fff;
     --bs-btn-hover-bg: var(--peligro-hover);
     --bs-btn-hover-border-color: var(--peligro-hover);
+    --bs-btn-hover-color: #fff;
     --bs-btn-active-bg: var(--peligro-hover);
     --bs-btn-active-border-color: var(--peligro-hover);
+    --bs-btn-active-color: #fff;
     font-weight: bold;
 }
 
