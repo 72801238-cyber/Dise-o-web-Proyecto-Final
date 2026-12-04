@@ -49,7 +49,7 @@ const productosBase = [
     },
     {
         id: 2,
-        nombre: "Celular",
+        nombre: "Celular Gamer",
         precio: 900.00,
         categoria: "Celulares",
         stock: 8,
@@ -58,7 +58,7 @@ const productosBase = [
     },
     {
         id: 3,
-        nombre: "Auriculares Gamer ",
+        nombre: "Auriculares Gamer",
         precio: 80.00,
         categoria: "Accesorios",
         stock: 15,
@@ -67,7 +67,7 @@ const productosBase = [
     },
     {
         id: 4,
-        nombre: "Silla Gamer ",
+        nombre: "Silla Gamer",
         precio: 499.90,
         categoria: "Mobiliario",
         stock: 4,
@@ -85,7 +85,7 @@ const productosBase = [
     },
     {
         id: 6,
-        nombre: "Mouse Pad Gaming ",
+        nombre: "Mouse Pad Gaming",
         precio: 40.00,
         categoria: "Accesorios",
         stock: 20,
@@ -94,7 +94,7 @@ const productosBase = [
     },
     {
         id: 7,
-        nombre: "Micrófono Gamer ",
+        nombre: "Micrófono Gamer",
         precio: 59.90,
         categoria: "Accesorios",
         stock: 10,
@@ -128,12 +128,12 @@ const productosBase = [
         categoria: "Mandos",
         stock: 45,
         imagen: "Mando.jpeg",
-        descripcion: "Mando para la consola de videojuegos PS5."
+        descripcion: "Mando para PlayStation 5, ideal para disfrutar de juegos de acción, deportes y avneturas."
     },
 
     {
         id: 11,
-        nombre: "Tableta ",
+        nombre: "Tableta",
         precio: 930.00,
         categoria: "Tablets",
         stock: 9,
