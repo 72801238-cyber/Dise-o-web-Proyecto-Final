@@ -28,4 +28,4 @@ Si no usaron IA, escriban: **No usamos IA.**
 | Fecha | Integrante | Herramienta | Que preguntamos | Que aprendimos | Como lo comprobamos |
 |---|---|---|---|---|---|
 | 3/12/2026 |Bryan joel Coaquira Mamani|Gemini| Tuve que ayudarme para modificar mi tienda con el carrito|aprendí agrupar los productos en mi carrito scrpit|Comprobando en el codigo|
-| Fecha | Integrante | Herramienta | Que preguntamos | Que aprendimos | Como lo comprobamos |
+
